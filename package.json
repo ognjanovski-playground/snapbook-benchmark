@@ -1,0 +1,8 @@
+{
+  "name": "snapbook-benchmark",
+  "private": true,
+  "description": "Results of local LLMs building Snapbook, a React photo book app.",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

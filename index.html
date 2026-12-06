@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snapbook Benchmark</title>
+  <meta name="description" content="Local LLMs building Snapbook, a React photo book app: time taken and the result of each.">
+  <link rel="stylesheet" href="site/style.css">
+</head>
+<body>
+  <header class="page-header">
+    <div class="wrap">
+      <p class="eyebrow">Local LLM benchmark</p>
+      <h1>Snapbook Benchmark</h1>
+      <p class="lede">
+        Each local model got the same spec: build <strong>Snapbook</strong>, a React photo book app.
+        Below is how long each one took and the app it produced. Open any build to try it.
+      </p>
+      <dl class="summary" id="summary"></dl>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="toolbar" id="toolbar" hidden>
+      <div class="filters" role="group" aria-label="Filter by status" id="filters"></div>
+      <label class="sort">
+        <span>Sort</span>
+        <select id="sort">
+          <option value="fastest">Fastest first</option>
+          <option value="slowest">Slowest first</option>
+          <option value="newest">Newest first</option>
+          <option value="name">Model name</option>
+          <option value="listed">As listed</option>
+        </select>
+      </label>
+    </div>
+
+    <section id="results" class="grid" aria-live="polite"></section>
+
+    <section id="empty" class="empty" hidden>
+      <h2>No results yet</h2>
+      <p>To add a model's result:</p>
+      <ol>
+        <li>Build the model's app and copy the build output (<code>dist/</code>) into <code>models/&lt;folder&gt;/</code>.</li>
+        <li>Add an entry to the <code>RESULTS</code> array in <code>results.js</code> with the same <code>folder</code> name.</li>
+        <li>Reload this page.</li>
+      </ol>
+    </section>
+  </main>
+
+  <dialog id="preview" class="preview">
+    <div class="preview-bar">
+      <strong id="preview-title"></strong>
+      <div class="preview-actions">
+        <div class="seg" role="group" aria-label="Viewport width">
+          <button type="button" data-width="100%" aria-pressed="true">Desktop</button>
+          <button type="button" data-width="820px" aria-pressed="false">Tablet</button>
+          <button type="button" data-width="390px" aria-pressed="false">Mobile</button>
+        </div>
+        <a id="preview-open" class="btn" target="_blank" rel="noopener">Open in new tab ↗</a>
+        <button type="button" class="btn" id="preview-close" aria-label="Close preview">Close</button>
+      </div>
+    </div>
+    <div class="preview-stage">
+      <iframe id="preview-frame" title="App preview"></iframe>
+    </div>
+  </dialog>
+
+  <script src="results.js"></script>
+  <script src="site/app.js"></script>
+</body>
+</html>
