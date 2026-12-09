@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apex Rush Mini</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<!-- HUD -->
+<div id="hud" class="hidden">
+  <div class="hud-panel hud-left">
+    <div class="hud-row"><span class="lbl">POS</span><span id="hudPos" class="big">1<small>/4</small></span></div>
+    <div class="hud-row"><span class="lbl">LAP</span><span id="hudLap" class="big">1<small>/3</small></span></div>
+    <div class="hud-row"><span class="lbl">LAP TIME</span><span id="hudLapTime" class="mono">0:00.000</span></div>
+    <div class="hud-row"><span class="lbl">BEST</span><span id="hudBest" class="mono">--:--.---</span></div>
+    <div class="hud-row"><span class="lbl">RACE</span><span id="hudRace" class="mono">0:00.000</span></div>
+  </div>
+  <div class="hud-panel hud-board">
+    <div class="board-title">LEADERBOARD</div>
+    <ol id="board"></ol>
+  </div>
+  <div class="hud-minimap"><canvas id="minimap" width="220" height="160"></canvas></div>
+  <div class="hud-speed">
+    <div id="hudSpeed">0</div>
+    <div class="unit">KM/H</div>
+    <div class="speed-bar"><div id="speedFill"></div></div>
+  </div>
+  <div id="offTrack" class="hidden">OFF TRACK</div>
+</div>
+
+<!-- Countdown -->
+<div id="countdown" class="hidden">
+  <div class="lights">
+    <span class="light"></span><span class="light"></span><span class="light"></span>
+  </div>
+  <div id="countText"></div>
+</div>
+
+<!-- Main menu -->
+<div id="menu" class="overlay">
+  <div class="card">
+    <div class="stripe"></div>
+    <h1>APEX RUSH <span>MINI</span></h1>
+    <p class="tag">3 LAPS · 4 CARS · NO MERCY</p>
+    <div class="color-pick">
+      <span class="lbl">YOUR LIVERY</span>
+      <div id="colors"></div>
+    </div>
+    <button id="playBtn" class="btn">PLAY</button>
+    <div class="controls">
+      <div><kbd>W</kbd><kbd>↑</kbd> Accelerate</div>
+      <div><kbd>S</kbd><kbd>↓</kbd> Brake / Reverse</div>
+      <div><kbd>A</kbd><kbd>D</kbd><kbd>←</kbd><kbd>→</kbd> Steer</div>
+      <div><kbd>P</kbd><kbd>Esc</kbd> Pause</div>
+      <div><kbd>R</kbd> Restart</div>
+      <div><kbd>M</kbd> Sound on/off</div>
+    </div>
+  </div>
+</div>
+
+<!-- Pause -->
+<div id="pause" class="overlay hidden">
+  <div class="card small">
+    <div class="stripe"></div>
+    <h2>PAUSED</h2>
+    <button id="resumeBtn" class="btn">RESUME</button>
+    <button id="pauseRestartBtn" class="btn ghost">RESTART</button>
+    <button id="menuBtn" class="btn ghost">MAIN MENU</button>
+  </div>
+</div>
+
+<!-- Results -->
+<div id="results" class="overlay hidden">
+  <div class="card">
+    <div class="stripe"></div>
+    <h2>RACE RESULTS</h2>
+    <div class="result-pos"><span id="resPos">P1</span><small id="resPosText">WINNER</small></div>
+    <div class="result-stats">
+      <div><span class="lbl">TOTAL TIME</span><span id="resTotal" class="mono">-</span></div>
+      <div><span class="lbl">BEST LAP</span><span id="resBest" class="mono">-</span></div>
+    </div>
+    <table class="result-table">
+      <thead><tr><th>POS</th><th>DRIVER</th><th>TIME</th><th>BEST LAP</th></tr></thead>
+      <tbody id="resTable"></tbody>
+    </table>
+    <button id="restartBtn" class="btn">RACE AGAIN</button>
+    <button id="resMenuBtn" class="btn ghost">MAIN MENU</button>
+  </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>

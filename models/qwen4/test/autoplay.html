@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>APEX RUSH MINI — autoplay test</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game"></canvas>
+  <div id="hud" class="hidden">
+    <div id="hud-topleft">
+      <div class="panel" id="pos-panel"><div class="panel-label">POS</div><div class="panel-value"><span id="hud-pos">4</span><span class="panel-sub">/4</span></div></div>
+      <div class="panel" id="lap-panel"><div class="panel-label">LAP</div><div class="panel-value"><span id="hud-lap">1</span><span class="panel-sub">/3</span></div></div>
+    </div>
+    <div id="hud-topright"><canvas id="minimap" width="220" height="160"></canvas></div>
+    <div id="hud-bottomleft"><div class="panel leaderboard-panel"><div class="panel-label">LEADERBOARD</div><ul id="leaderboard"></ul></div></div>
+    <div id="hud-bottomright">
+      <div class="panel timer-panel">
+        <div class="timer-row"><span class="timer-label">RACE</span><span id="hud-race-time" class="timer-value">00:00.000</span></div>
+        <div class="timer-row"><span class="timer-label">LAP</span><span id="hud-lap-time" class="timer-value">00:00.000</span></div>
+        <div class="timer-row"><span class="timer-label">BEST</span><span id="hud-best-lap" class="timer-value">--:--.---</span></div>
+      </div>
+      <div class="panel speed-panel"><div id="hud-speed">0</div><div class="speed-unit">KM/H</div></div>
+    </div>
+  </div>
+  <div id="countdown" class="hidden"><span id="countdown-text">3</span></div>
+  <div id="menu" class="screen hidden"><div class="menu-inner"><h1 class="game-title">APEX RUSH <span>MINI</span></h1><button id="play-btn" class="big-btn">START RACE</button></div></div>
+  <div id="pause" class="screen hidden"><div class="menu-inner narrow"><h2 class="screen-title">PAUSED</h2></div></div>
+  <div id="results" class="screen hidden"><div class="menu-inner">
+    <h2 class="screen-title" id="results-headline">RACE COMPLETE</h2>
+    <div class="results-stats">
+      <div class="stat"><div class="stat-label">FINAL POSITION</div><div class="stat-value" id="res-pos">P4</div></div>
+      <div class="stat"><div class="stat-label">TOTAL TIME</div><div class="stat-value" id="res-total">--:--.---</div></div>
+      <div class="stat"><div class="stat-label">BEST LAP</div><div class="stat-value" id="res-best">--:--.---</div></div>
+    </div>
+    <table class="results-table"><thead><tr><th>POS</th><th>DRIVER</th><th>TIME / STATUS</th></tr></thead><tbody id="res-table-body"></tbody></table>
+    <div class="results-buttons"><button id="restart-btn" class="big-btn">RESTART</button><button id="menu-btn" class="big-btn ghost">MAIN MENU</button></div>
+  </div></div>
+</div>
+<script>
+// Headless frame pump: old headless Chrome rarely fires rAF on its own,
+// so drive the game loop from a timer instead.
+window.__pump = { cb: null, t: 0 };
+window.requestAnimationFrame = function (cb) { window.__pump.cb = cb; return 1; };
+setInterval(function () {
+  const p = window.__pump;
+  if (p.cb) { const cb = p.cb; p.cb = null; window.__pumpCount = (window.__pumpCount||0)+1; cb(performance.now()); }
+}, 8);
+</script>
+<script src="../game.js"></script>
+<script>
+// Autopilot: start the race, then drive the player with the AI controller.
+window.addEventListener('error', (e) => { document.title = 'JS ERROR: ' + e.message; });
+setTimeout(() => {
+  window.dispatchEvent(new KeyboardEvent('keydown', { code: 'Enter' }));
+}, 300);
+setInterval(() => {
+  const A = window.__APEX;
+  if (A && A.state === 'RACING') A.setForceInput(A.aiControl(A.player));
+}, 40);
+</script>
+</body>
+</html><script>
+setTimeout(function () {
+  var c = document.getElementById('game');
+  var g = c.getContext('2d');
+  var px = 'n/a';
+  try { var d = g.getImageData(Math.floor(c.width/2), Math.floor(c.height/2), 1, 1).data; px = d[0]+','+d[1]+','+d[2]+','+d[3]; } catch(e) { px = 'ERR ' + e.message; }
+  document.title = 'DIAG canvas=' + c.width + 'x' + c.height + ' centerpx=' + px + ' pumps=' + window.__pumpCount;
+}, 5000);
+</script>

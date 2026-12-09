@@ -36,5 +36,23 @@
  */
 
 window.RESULTS = [
-  // Add results here.
+  {
+    model: "qwen4",
+    folder: "qwen4",
+    duration: "35m 7s",
+    date: "2026-12-09",
+    details: {
+      Task: "Apex Rush Mini",
+      Speed: "88.1 tok/s",
+    },
+  },
+  {
+    model: "Claude Opus 5.5",
+    folder: "claude-opus-5-5",
+    duration: "9m",
+    date: "2026-12-09",
+    details: {
+      Task: "Apex Rush Mini",
+    },
+  },
 ];

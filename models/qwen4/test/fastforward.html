@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>APEX RUSH MINI — fast-forward mid-race shot</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game"></canvas>
+  <div id="hud" class="hidden">
+    <div id="hud-topleft">
+      <div class="panel"><div class="panel-label">POS</div><div class="panel-value"><span id="hud-pos">4</span><span class="panel-sub">/4</span></div></div>
+      <div class="panel"><div class="panel-label">LAP</div><div class="panel-value"><span id="hud-lap">1</span><span class="panel-sub">/3</span></div></div>
+    </div>
+    <div id="hud-topright"><canvas id="minimap" width="220" height="160"></canvas></div>
+    <div id="hud-bottomleft"><div class="panel leaderboard-panel"><div class="panel-label">LEADERBOARD</div><ul id="leaderboard"></ul></div></div>
+    <div id="hud-bottomright">
+      <div class="panel timer-panel">
+        <div class="timer-row"><span class="timer-label">RACE</span><span id="hud-race-time" class="timer-value">00:00.000</span></div>
+        <div class="timer-row"><span class="timer-label">LAP</span><span id="hud-lap-time" class="timer-value">00:00.000</span></div>
+        <div class="timer-row"><span class="timer-label">BEST</span><span id="hud-best-lap" class="timer-value">--:--.---</span></div>
+      </div>
+      <div class="panel speed-panel"><div id="hud-speed">0</div><div class="speed-unit">KM/H</div></div>
+    </div>
+  </div>
+  <div id="countdown" class="hidden"><span id="countdown-text">3</span></div>
+  <div id="menu" class="screen hidden"><div class="menu-inner"><h1 class="game-title">APEX RUSH <span>MINI</span></h1><button id="play-btn" class="big-btn">START RACE</button></div></div>
+  <div id="pause" class="screen hidden"><div class="menu-inner narrow"><h2 class="screen-title">PAUSED</h2></div></div>
+  <div id="results" class="screen hidden"><div class="menu-inner">
+    <h2 class="screen-title" id="results-headline">RACE COMPLETE</h2>
+    <div class="results-stats">
+      <div class="stat"><div class="stat-label">FINAL POSITION</div><div class="stat-value" id="res-pos">P4</div></div>
+      <div class="stat"><div class="stat-label">TOTAL TIME</div><div class="stat-value" id="res-total">--:--.---</div></div>
+      <div class="stat"><div class="stat-label">BEST LAP</div><div class="stat-value" id="res-best">--:--.---</div></div>
+    </div>
+    <table class="results-table"><thead><tr><th>POS</th><th>DRIVER</th><th>TIME / STATUS</th></tr></thead><tbody id="res-table-body"></tbody></table>
+    <div class="results-buttons"><button id="restart-btn" class="big-btn">RESTART</button><button id="menu-btn" class="big-btn ghost">MAIN MENU</button></div>
+  </div></div>
+</div>
+<script>
+// Controllable clock: the game reads performance.now(); we drive it synchronously.
+window.__clock = 0;
+performance.now = function () { return window.__clock; };
+window.__rafCb = null;
+window.requestAnimationFrame = function (cb) { window.__rafCb = cb; return 1; };
+</script>
+<script src="../game.js"></script>
+<script>
+// Start the race and fast-forward ~14s of simulation synchronously.
+window.dispatchEvent(new KeyboardEvent('keydown', { code: 'Enter' }));
+var A = window.__APEX;
+var frames = Math.floor((window.__FF || 900));
+for (var i = 0; i < frames; i++) {
+  window.__clock += 16.7;
+  if (A.state === 'RACING') A.setForceInput(A.aiControl(A.player));
+  var cb = window.__rafCb; window.__rafCb = null;
+  if (cb) cb(window.__clock);
+}
+var g = document.getElementById('game').getContext('2d');
+var pts = [[720,450],[100,100],[1300,800],[400,700],[900,300]];
+var pxs = pts.map(function(pt){ var d = g.getImageData(pt[0],pt[1],1,1).data; return d[0]+','+d[1]+','+d[2]; }).join(' | ');
+window.__runs = (function(){
+  var g = document.getElementById('game').getContext('2d');
+  var row = g.getImageData(0, 450, 1440, 1).data;
+  var out = []; var prev = null; var start = 0;
+  function cls(r,gg,b){ if (r>20&&gg>90&&b<80) return 'G'; if (r>200&&gg>200&&b>200) return 'W'; if (r>120&&gg<60&&b<60) return 'R'; if (r<80&&gg<80&&b<90) return 'A'; return '?'; }
+  for (var x=0;x<1440;x++){ var i=x*4; var c=cls(row[i],row[i+1],row[i+2]); if (c!==prev){ if(prev!==null) out.push(prev+':'+(x-start)); prev=c; start=x; } }
+  out.push(prev+':'+(1440-start));
+  return out.slice(0,24).join(' ');
+})();
+document.title = 'FF state=' + A.state + ' raceTime=' + A.raceTime.toFixed(1) + ' laps=' + A.cars.map(function(c){return c.laps;}).join(',') + ' px[' + pxs + '] runs=' + window.__runs;
+</script>
+</body>
+</html><script>
+// Surface the canvas backing store as an <img> so headless screenshots show it
+// (headless capture skips the live canvas layer but composites images fine).
+setTimeout(function () {
+  try {
+    var url = document.getElementById('game').toDataURL('image/png');
+    var img = document.createElement('img');
+    img.src = url;
+    img.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;z-index:99';
+    document.body.appendChild(img);
+  } catch (e) { /* ignore */ }
+}, 50);
+</script>

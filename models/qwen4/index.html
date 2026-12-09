@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APEX RUSH MINI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game"></canvas>
+
+  <!-- ===== Racing HUD ===== -->
+  <div id="hud" class="hidden">
+    <div id="hud-topleft">
+      <div class="panel" id="pos-panel">
+        <div class="panel-label">POS</div>
+        <div class="panel-value"><span id="hud-pos">4</span><span class="panel-sub">/4</span></div>
+      </div>
+      <div class="panel" id="lap-panel">
+        <div class="panel-label">LAP</div>
+        <div class="panel-value"><span id="hud-lap">1</span><span class="panel-sub">/3</span></div>
+      </div>
+    </div>
+
+    <div id="hud-topright">
+      <canvas id="minimap" width="220" height="160"></canvas>
+    </div>
+
+    <div id="hud-bottomleft">
+      <div class="panel leaderboard-panel">
+        <div class="panel-label">LEADERBOARD</div>
+        <ul id="leaderboard"></ul>
+      </div>
+    </div>
+
+    <div id="hud-bottomright">
+      <div class="panel timer-panel">
+        <div class="timer-row"><span class="timer-label">RACE</span><span id="hud-race-time" class="timer-value">00:00.000</span></div>
+        <div class="timer-row"><span class="timer-label">LAP</span><span id="hud-lap-time" class="timer-value">00:00.000</span></div>
+        <div class="timer-row"><span class="timer-label">BEST</span><span id="hud-best-lap" class="timer-value">--:--.---</span></div>
+      </div>
+      <div class="panel speed-panel">
+        <div id="hud-speed">0</div>
+        <div class="speed-unit">KM/H</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Countdown overlay ===== -->
+  <div id="countdown" class="hidden"><span id="countdown-text">3</span></div>
+
+  <!-- ===== Main menu ===== -->
+  <div id="menu" class="screen">
+    <div class="menu-inner">
+      <div class="title-strip"></div>
+      <h1 class="game-title">APEX RUSH <span>MINI</span></h1>
+      <p class="tagline">ARCADE FORMULA SPRINT &mdash; 3 LAPS &mdash; 4 CARS</p>
+      <button id="play-btn" class="big-btn">START RACE</button>
+      <div class="controls-box">
+        <div class="controls-title">CONTROLS</div>
+        <div class="controls-grid">
+          <div><kbd>W</kbd><kbd>&uarr;</kbd><span>Accelerate</span></div>
+          <div><kbd>S</kbd><kbd>&darr;</kbd><span>Brake</span></div>
+          <div><kbd>A</kbd><kbd>&larr;</kbd><span>Steer left</span></div>
+          <div><kbd>D</kbd><kbd>&rarr;</kbd><span>Steer right</span></div>
+          <div><kbd>P</kbd><kbd>ESC</kbd><span>Pause</span></div>
+          <div><kbd>R</kbd><span>Restart</span></div>
+          <div><kbd>M</kbd><span>Mute sound</span></div>
+        </div>
+      </div>
+      <p class="hint">Press <kbd>ENTER</kbd> to launch</p>
+    </div>
+  </div>
+
+  <!-- ===== Pause overlay ===== -->
+  <div id="pause" class="screen hidden">
+    <div class="menu-inner narrow">
+      <h2 class="screen-title">PAUSED</h2>
+      <p class="hint">Press <kbd>P</kbd> or <kbd>ESC</kbd> to resume &mdash; <kbd>R</kbd> to restart</p>
+    </div>
+  </div>
+
+  <!-- ===== Results overlay ===== -->
+  <div id="results" class="screen hidden">
+    <div class="menu-inner">
+      <h2 class="screen-title" id="results-headline">RACE COMPLETE</h2>
+      <div class="results-stats">
+        <div class="stat"><div class="stat-label">FINAL POSITION</div><div class="stat-value" id="res-pos">P4</div></div>
+        <div class="stat"><div class="stat-label">TOTAL TIME</div><div class="stat-value" id="res-total">--:--.---</div></div>
+        <div class="stat"><div class="stat-label">BEST LAP</div><div class="stat-value" id="res-best">--:--.---</div></div>
+      </div>
+      <table class="results-table">
+        <thead><tr><th>POS</th><th>DRIVER</th><th>TIME / STATUS</th></tr></thead>
+        <tbody id="res-table-body"></tbody>
+      </table>
+      <div class="results-buttons">
+        <button id="restart-btn" class="big-btn">RESTART</button>
+        <button id="menu-btn" class="big-btn ghost">MAIN MENU</button>
+      </div>
+      <p class="hint">Press <kbd>R</kbd> to restart instantly</p>
+    </div>
+</div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>

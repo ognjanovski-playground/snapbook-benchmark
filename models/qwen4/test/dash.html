@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>body{margin:0;background:#111}</style></head>
+<body>
+<canvas id="c" width="800" height="400"></canvas>
+<script>
+var g = document.getElementById('c').getContext('2d');
+g.fillStyle = '#1e7a2e'; g.fillRect(0,0,800,400);
+g.lineCap = 'butt';
+// path: horizontal line at y=200
+g.setLineDash([26,26]); g.lineDashOffset = 0;
+g.strokeStyle = '#c40000'; g.lineWidth = 176;
+g.beginPath(); g.moveTo(0,200); g.lineTo(800,200); g.stroke();
+g.lineDashOffset = 26;
+g.strokeStyle = '#f0f0f0';
+g.beginPath(); g.moveTo(0,200); g.lineTo(800,200); g.stroke();
+g.setLineDash([]);
+g.strokeStyle = '#f5f5f5'; g.lineWidth = 130;
+g.beginPath(); g.moveTo(0,200); g.lineTo(800,200); g.stroke();
+g.strokeStyle = '#33353c'; g.lineWidth = 122;
+g.beginPath(); g.moveTo(0,200); g.lineTo(800,200); g.stroke();
+var row = g.getImageData(400,0,1,400).data;
+var out=[]; var prev=null,start=0;
+function cls(r,gg,b){ if(r>200&&gg>200&&b>200) return 'W'; if(r>120&&gg<60&&b<60) return 'R'; if(r<80&&gg<80&&b<90) return 'A'; if(gg>90) return 'G'; return '?'; }
+for(var x=0;x<400;x++){var i=x*4;var c=cls(row[i],row[i+1],row[i+2]); if(c!==prev){if(prev!==null)out.push(prev+':'+(x-start)); prev=c; start=x;}}
+out.push(prev+':'+(400-start));
+document.title = 'DASH ' + out.slice(0,16).join(' ');
+</script>
+</body></html>
